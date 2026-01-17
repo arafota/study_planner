@@ -1,7 +1,15 @@
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
+export async function GET() {
+    return NextResponse.json({ message: "Use PATCH or DELETE" }, { status: 405 });
+}
+
 export async function PATCH(request, { params }) {
+    const supabase = getSupabase();
     try {
         const { id } = await params;
         const { status } = await request.json();
@@ -19,6 +27,7 @@ export async function PATCH(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+    const supabase = getSupabase();
     try {
         const { id } = await params;
 

@@ -1,7 +1,11 @@
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(request) {
+    const supabase = getSupabase();
     try {
         const { searchParams } = new URL(request.url);
         const date = searchParams.get('date');
@@ -22,6 +26,7 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+    const supabase = getSupabase();
     try {
         const { title, date, start_time, end_time, type, subject_id } = await request.json();
 
